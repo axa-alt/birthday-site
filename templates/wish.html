@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Birthday Wish</title>
+
+<style>
+body{
+    background:#050505;
+    color:#e6e6e6;
+    font-family:Arial;
+    padding:60px;
+    text-align:center;
+}
+body{
+    opacity:0;
+    animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+h1{
+    color:#ff4da6;
+    text-shadow:0 0 15px #ff0066;
+}
+
+#text{
+    max-width:850px;
+    margin:auto;
+    font-size:22px;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+button{
+    margin-top:40px;
+    padding:12px 25px;
+    background:black;
+    color:#ff4da6;
+    border:1px solid #ff4da6;
+    cursor:pointer;
+}
+</style>
+</head>
+<script>
+document.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click", function(e){
+        e.preventDefault();
+        document.body.style.opacity="0";
+        setTimeout(()=>{
+            window.location=this.href;
+        },400);
+    });
+});
+</script>
+<body>
+
+<audio autoplay loop>
+<source src="{{ url_for('static', filename='birthday-music.mp3') }}">
+</audio>
+
+<h1>For You</h1>
+
+<p id="text"></p>
+
+<script>
+const message = `
+To my favorite person,
+
+I think birthdays aren't just about time passing.
+They're proof that the world once changed forever 
+because you arrived in it.
+
+You became comfort without warning,
+home without effort,
+and laughter without planning.
+
+You turned ordinary days into memories
+and silence into something safe.
+
+If I could give you anything,
+it would be calm mornings,
+confidence on hard days,
+and happiness that stays longer than moments.
+
+You are stronger than you realize,
+kinder than you admit,
+and more important than you will ever fully understand.
+
+Some people pass through life quietly 
+but leave constellations behind.
+You are one of them.
+
+Happy Birthday.
+Thank you for existing in my world.
+
+— your pookie panda 🐼
+`;
+
+let i=0;
+function type(){
+    if(i<message.length){
+        document.getElementById("text").innerHTML+=message.charAt(i);
+        i++;
+        setTimeout(type,18);
+    }
+}
+type();
+</script>
+
+<button onclick="location.href='/'">Go Back</button>
+
+</body>
+</html>

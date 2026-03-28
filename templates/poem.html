@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Poem</title>
+
+<style>
+body{
+    background:black;
+    color:#d9d9d9;
+    font-family:cursive;
+    text-align:center;
+    padding-top:120px;
+}
+body{
+    opacity:0;
+    animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+p{
+    font-size:26px;
+    line-height:2;
+    text-shadow:0 0 10px #ff0066;
+}
+
+button{
+    margin-top:40px;
+    padding:10px 20px;
+    background:black;
+    border:1px solid #ff4da6;
+    color:#ff4da6;
+}
+</style>
+</head>
+<script>
+document.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click", function(e){
+        e.preventDefault();
+        document.body.style.opacity="0";
+        setTimeout(()=>{
+            window.location=this.href;
+        },400);
+    });
+});
+</script>
+<body>
+
+<audio autoplay loop>
+<source src="{{ url_for('static', filename='birthday-music.mp3') }}">
+</audio>
+
+<h1>A Little Poem 🌙</h1>
+
+<p>
+You entered quietly,<br>
+like music through headphones at midnight.<br><br>
+
+Not loud like parties,<br>
+but deep like songs<br>
+people replay when they miss someone.<br><br>
+
+And somehow,<br>
+life felt softer<br>
+after you arrived.
+</p>
+
+<button onclick="location.href='/'">Go Back</button>
+
+</body>
+</html>

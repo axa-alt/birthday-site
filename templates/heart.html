@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>❤️</title>
+
+<style>
+body{
+    background:#000;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-family:Arial;
+    overflow:hidden;
+}
+body{
+    opacity:0;
+    animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+.heart{
+    font-size:160px;
+    animation:beat 1s infinite;
+    text-shadow:0 0 40px #ff0066;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.25);}
+    100%{transform:scale(1);}
+}
+
+p{
+    margin-top:40px;
+    font-size:26px;
+    color:#ff4da6;
+}
+</style>
+</head>
+<script>
+document.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click", function(e){
+        e.preventDefault();
+        document.body.style.opacity="0";
+        setTimeout(()=>{
+            window.location=this.href;
+        },400);
+    });
+});
+</script>
+<body>
+
+<audio autoplay loop>
+<source src="{{ url_for('static', filename='birthday-music.mp3') }}">
+</audio>
+
+<div class="heart">❤️</div>
+
+<p>from your pookie panda 🐼</p>
+<p>you'll never know how important you are to me.</p>
+
+</body>
+</html>
